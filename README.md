@@ -79,9 +79,9 @@ An education and career platform connecting students, advisors, and parents. Ass
 
 ### Activity, in pictures
 
-![GitHub contribution calendar captured in October 2026](./assets/contributions.svg)
+![GitHub contribution calendar — refreshed daily](./assets/contributions.svg)
 
-![Primary languages across owned repositories](./assets/languages.svg)
+![Primary languages across owned repositories — refreshed daily](./assets/languages.svg)
 
 <div align="center">
 
@@ -92,4 +92,4 @@ An education and career platform connecting students, advisors, and parents. Ass
 </div>
 
 
-<div align="center"><sub>The contribution and language charts are snapshots from October 2026. The LeetCode card updates through a third-party image service.</sub></div>
+<div align="center"><sub>The contribution and language charts refresh daily through GitHub Actions; each chart shows its update date and data scope. The LeetCode card updates through a third-party image service.</sub></div>

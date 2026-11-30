@@ -1,0 +1,57 @@
+name: Update profile charts
+
+on:
+  schedule:
+    # 02:17 UTC = 07:17 Pakistan time.
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/update-profile-charts.yml"
+      - "scripts/update_charts.py"
+      - "tests/test_update_charts.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-charts
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out profile
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Test chart generation
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Refresh SVG charts
+        env:
+          PROFILE_OWNER: ${{ github.repository_owner }}
+          GH_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN || github.token }}
+          INCLUDE_PRIVATE: ${{ secrets.PROFILE_STATS_TOKEN != '' }}
+        run: python3 scripts/update_charts.py
+
+      - name: Commit refreshed charts
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- assets/contributions.svg assets/languages.svg
+          if git diff --cached --quiet; then
+            echo "Charts are already current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: refresh profile charts"
+          git pull --rebase origin main
+          git push origin HEAD:main
