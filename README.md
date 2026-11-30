@@ -17,10 +17,10 @@ I build agents and automation workflows that research, retrieve context, draft r
 
 ### What I build
 
-- **Agents that use tools and external services:** mailbox integrations in [OneMail](#onemail), research tools in [Outreach Agent](#outreach-agent), and generation workflows in [eComGear](#ecomgear).
+- **Agents that use tools and external services:** mailbox integrations in [OneMail](#onemail), research tools in [Envoy](#envoy), and generation workflows in [eComGear](#ecomgear).
 - **Workflows that keep their state:** durable job dispatch in [OneMail](#onemail) and PostgreSQL-backed simulation jobs in [Mirofish](#mirofish).
 - **Context for useful responses:** hybrid retrieval in [OneMail](#onemail) and assessment-informed recommendations and mentorship in [IDPicker](#idpicker).
-- **Human review and execution tracking:** approval before sending in [OneMail](#onemail), source evidence in [Outreach Agent](#outreach-agent), and reports and replay in [Mirofish](#mirofish).
+- **Human review and execution tracking:** approval before sending in [OneMail](#onemail), source evidence in [Envoy](#envoy), and reports and replay in [Mirofish](#mirofish).
 
 ### Agents and automation workflows
 
@@ -32,7 +32,7 @@ I build agents and automation workflows that research, retrieve context, draft r
 
 A self-hosted email agent with mailbox access controls, memory, draft revisions, and approval before a message is sent. Durable jobs, an audit log, and reconciliation for uncertain send outcomes support the workflow. Built with TypeScript, IMAP/SMTP, PostgreSQL with pgvector, and Redis, with an MCP adapter for integration into other applications.
 
-#### Outreach Agent
+#### Envoy
 
 **Business discovery → company research → contact verification → evidence-backed results**
 
