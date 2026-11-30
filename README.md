@@ -1,6 +1,9 @@
 <div align="center">
 
-![Addan Abdullah // full-stack engineer building AI products](./assets/hero.svg)
+![Addan Abdullah — Software Engineer; Agent & Workflow Automation Engineer](./assets/hero.svg)
+
+**Software Engineer**  
+**Agent & Workflow Automation Engineer**
 
 [![GitHub](https://img.shields.io/badge/GitHub-AA--Siddiqui-404040?style=for-the-badge&logo=github&logoColor=white)](https://github.com/AA-Siddiqui)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Addan%20Abdullah-404040?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/addan-abdullah)
@@ -10,32 +13,69 @@
 
 ## Hello, I'm Addan
 
-I build tools that help people create websites, choose education paths, explore possible outcomes, handle email, and connect across devices. My work spans React and TypeScript interfaces, Python services, Flutter apps, background workers, databases, and deployment.
+I build agents and automation workflows that research, retrieve context, draft responses, and carry tasks through multiple services. My work covers tool integrations, durable background jobs, human approval, and the interfaces people use to oversee execution.
 
-### Products and systems
+### What I build
 
-![Six products: eComGear, IDPicker, Mirofish, OneNET, BuildWeaver, and OneMail](./assets/products.svg)
+- **Agents that use tools and external services:** mailbox integrations in [OneMail](#onemail), research tools in [Outreach Agent](#outreach-agent), and generation workflows in [eComGear](#ecomgear).
+- **Workflows that keep their state:** durable job dispatch in [OneMail](#onemail) and PostgreSQL-backed simulation jobs in [Mirofish](#mirofish).
+- **Context for useful responses:** hybrid retrieval in [OneMail](#onemail) and assessment-informed recommendations and mentorship in [IDPicker](#idpicker).
+- **Human review and execution tracking:** approval before sending in [OneMail](#onemail), source evidence in [Outreach Agent](#outreach-agent), and reports and replay in [Mirofish](#mirofish).
 
-**[eComGear](https://www.ecomgear.dev/) // AI website and app builder.** Describe what you want in plain language, inspect the generated site in a live preview, request changes, and publish it. Built with React/Vite, an Express and TypeScript agent runtime, Supabase, and separate preview and hosting services.
+### Agents and automation workflows
 
-**[IDPicker](https://idpicker.com/) // education and career guidance.** Students complete assessments and explore personalized study and career options; advisors and administrators have their own workflows. Built with Next.js and TypeScript interfaces, a Django REST backend, PostgreSQL, and Gemini-powered recommendations.
+![Featured workflows: OneMail, Outreach Agent, Mirofish, eComGear, and IDPicker](./assets/products.svg)
 
-**[Mirofish](https://mirofish.life/) // prediction through multi-agent simulation.** Upload source material, run simulations across possible scenarios, then inspect reports and replay what happened. The app uses React and TypeScript, an Express API, PostgreSQL-backed background jobs, and object storage for artifacts.
+#### OneMail
 
-**OneNET // cross-platform connectivity app.** Import and manage connection profiles, choose endpoints, and connect through multiple proxy protocols from one interface. Built with Flutter/Dart and sing-box, with code for Android, iOS, Windows, macOS, and Linux.
+**Email ingestion → context retrieval → grounded drafts → human approval → sending**
 
-**[BuildWeaver](https://github.com/AA-Siddiqui/BuildWeaver) // visual app builder.** Design interfaces in a React editor and generate code for full-stack applications. Its NestJS API, PostgreSQL and Redis services, and shared code-generation packages support the editing and build workflow.
+A self-hosted email agent with mailbox access controls, memory, draft revisions, and approval before a message is sent. Durable jobs, an audit log, and reconciliation for uncertain send outcomes support the workflow. Built with TypeScript, IMAP/SMTP, PostgreSQL with pgvector, and Redis, with an MCP adapter for integration into other applications.
 
-**OneMail // email agent with human review.** Connect mailboxes, retrieve relevant context, generate reply drafts, and approve a message before it is sent. Built with TypeScript, IMAP/SMTP, PostgreSQL with pgvector, and Redis for durable workflow processing.
+#### Outreach Agent
 
-### More projects
+**Business discovery → company research → contact verification → evidence-backed results**
+
+A research workflow that turns a target audience into business searches, gathers company context, verifies contact information, and returns results with source evidence. Persistent task state, worker leases, retries, and research budgets support longer runs. Built with Rust, PostgreSQL, Crawl4AI, and search, maps, and verification services.
+
+#### Mirofish
+
+**Source material → multi-agent simulation → reports → replay**
+
+Explore possible scenarios through simulations, then inspect the reports and replay what happened. The application combines a React and TypeScript interface, an Express API, PostgreSQL-backed workers, object storage, and a dedicated report-rendering service. [Visit Mirofish](https://mirofish.life/).
+
+#### eComGear
+
+**Natural-language request → generation → live preview → refinement → publishing**
+
+A website and app builder that connects an agent runtime to preview and publishing services. Users describe what they want, inspect the generated result, and request changes. Built with React/Vite, Express and TypeScript, Supabase, and separate preview and hosting services. [Visit eComGear](https://www.ecomgear.dev/).
+
+#### IDPicker
+
+**Assessment → personalized recommendations → contextual mentorship → advisor follow-up**
+
+An education and career platform connecting students, advisors, and parents. Assessment data informs university and career recommendations and AI mentor conversations, while role-based panels support the surrounding guidance workflow. Built with Next.js, Django REST Framework, FastAPI, and PostgreSQL. [Visit IDPicker](https://idpicker.com/).
+
+### Tools by purpose
+
+| Area | Technologies |
+| :-- | :-- |
+| Agent interfaces and integrations | MCP, REST APIs, IMAP/SMTP, model APIs |
+| Workflow execution | TypeScript, Node.js, Rust, Python, Redis, PostgreSQL-backed jobs |
+| Data and retrieval | PostgreSQL, pgvector, S3-compatible object storage |
+| User and review interfaces | React, Next.js, Vite, Flutter |
+| APIs and deployment | Express, NestJS, Django, FastAPI, Docker |
+
+### Supporting projects and earlier work
 
 | Project | Purpose and technology |
 | :-- | :-- |
-| [**University Management System**](https://github.com/AA-Siddiqui/Mobile-Application-Development-Project-S25) | Flutter app for students, teachers, and administrators to manage academic workflows. |
-| [**Employee Management App**](https://github.com/AA-Siddiqui/Employee-Management-App-Semester-Project) | Flutter and Hive app to save and edit employee records, with date validation and a walkthrough video. |
+| [**BuildWeaver**](https://github.com/AA-Siddiqui/BuildWeaver) | Visual app builder with a React editor, NestJS API, shared code-generation packages, PostgreSQL, and Redis. |
+| **OneNET** | Cross-platform connection management using Flutter/Dart and sing-box. |
+| [**University Management System**](https://github.com/AA-Siddiqui/Mobile-Application-Development-Project-S25) | Academic workflows across Flutter, Next.js, NestJS, and MySQL. |
+| [**Employee Management App**](https://github.com/AA-Siddiqui/Employee-Management-App-Semester-Project) | Flutter and Hive application for employee records, editing, and date validation. |
 | [**SpellChecker**](https://github.com/AA-Siddiqui/SpellChecker) | C++ text editor with trie-based spelling support and rope-based text handling. |
-| [**Library Management System**](https://github.com/AA-Siddiqui/LibraryManagementSystem) | Java Swing desktop app for managing library users and books with Microsoft SQL Server. |
+| [**Library Management System**](https://github.com/AA-Siddiqui/LibraryManagementSystem) | Java Swing application for library users and books with Microsoft SQL Server. |
 
 ### Activity, in pictures
 
@@ -51,8 +91,5 @@ I build tools that help people create websites, choose education paths, explore 
 
 </div>
 
-### Stack
-
-`TypeScript` · `React` · `Next.js` · `Node.js` · `NestJS` · `Python` · `Django` · `Flutter` · `PostgreSQL` · `Docker`
 
 <div align="center"><sub>The contribution and language charts are snapshots from October 2026. The LeetCode card updates through a third-party image service.</sub></div>
