@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 710" role="img" aria-label="Featured agent and automation workflows: OneMail, Outreach Agent, Mirofish, eComGear, and IDPicker">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 710" role="img" aria-label="Featured products: OneMail, Envoy, Mirofish, eComGear, and IDPicker">
 <defs>
   <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101010"/><stop offset=".55" stop-color="#1b1b1b"/><stop offset="1" stop-color="#181818"/></linearGradient>
   <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#404040" stroke-opacity=".25"/></pattern>
@@ -13,17 +13,17 @@
   <text x="28" y="42" fill="#f0f0f0" font-family="Segoe UI, Arial, sans-serif" font-size="29" font-weight="700">OneMail</text>
   <text x="29" y="71" fill="#ffa116" font-family="Consolas, monospace" font-size="14">EMAIL AGENT</text>
   <path d="M320 23V77" stroke="#404040"/>
-  <text x="350" y="41" fill="#dcdcdc" font-family="Segoe UI, Arial, sans-serif" font-size="20">Connect mailboxes → retrieve context → draft</text>
-  <text x="350" y="72" fill="#a8a8a8" font-family="Segoe UI, Arial, sans-serif" font-size="19">Review → approve → send</text>
+  <text x="350" y="41" fill="#dcdcdc" font-family="Segoe UI, Arial, sans-serif" font-size="20">An email agent that drafts replies using mailbox context.</text>
+  <text x="350" y="72" fill="#a8a8a8" font-family="Segoe UI, Arial, sans-serif" font-size="19">Keeps people in control with review and approval before sending.</text>
 </g>
 <g transform="translate(46 226)">
   <rect width="1108" height="100" rx="16" fill="#202020" stroke="#404040"/>
   <rect width="5" height="100" rx="2" fill="#5cb85c"/>
-  <text x="28" y="42" fill="#f0f0f0" font-family="Segoe UI, Arial, sans-serif" font-size="29" font-weight="700">Outreach Agent</text>
-  <text x="29" y="71" fill="#5cb85c" font-family="Consolas, monospace" font-size="14">RESEARCH WORKFLOW</text>
+  <text x="28" y="42" fill="#f0f0f0" font-family="Segoe UI, Arial, sans-serif" font-size="29" font-weight="700">Envoy</text>
+  <text x="29" y="71" fill="#5cb85c" font-family="Consolas, monospace" font-size="14">OUTREACH RESEARCH AGENT</text>
   <path d="M320 23V77" stroke="#404040"/>
-  <text x="350" y="41" fill="#dcdcdc" font-family="Segoe UI, Arial, sans-serif" font-size="20">Discover businesses → research → verify contacts</text>
-  <text x="350" y="72" fill="#a8a8a8" font-family="Segoe UI, Arial, sans-serif" font-size="19">Return results with source evidence</text>
+  <text x="350" y="41" fill="#dcdcdc" font-family="Segoe UI, Arial, sans-serif" font-size="20">Discovers prospects and researches businesses for outreach.</text>
+  <text x="350" y="72" fill="#a8a8a8" font-family="Segoe UI, Arial, sans-serif" font-size="19">Checks contact details and returns results with source evidence.</text>
 </g>
 <g transform="translate(46 342)">
   <rect width="1108" height="100" rx="16" fill="#202020" stroke="#404040"/>
@@ -31,25 +31,25 @@
   <text x="28" y="42" fill="#f0f0f0" font-family="Segoe UI, Arial, sans-serif" font-size="29" font-weight="700">Mirofish</text>
   <text x="29" y="71" fill="#f0ad4e" font-family="Consolas, monospace" font-size="14">MULTI-AGENT SIMULATION</text>
   <path d="M320 23V77" stroke="#404040"/>
-  <text x="350" y="41" fill="#dcdcdc" font-family="Segoe UI, Arial, sans-serif" font-size="20">Ingest source material → run simulations</text>
-  <text x="350" y="72" fill="#a8a8a8" font-family="Segoe UI, Arial, sans-serif" font-size="19">Inspect reports → replay outcomes</text>
+  <text x="350" y="41" fill="#dcdcdc" font-family="Segoe UI, Arial, sans-serif" font-size="20">Explores possible outcomes through multi-agent simulations.</text>
+  <text x="350" y="72" fill="#a8a8a8" font-family="Segoe UI, Arial, sans-serif" font-size="19">Produces reports and replayable scenarios from source material.</text>
 </g>
 <g transform="translate(46 458)">
   <rect width="1108" height="100" rx="16" fill="#202020" stroke="#404040"/>
   <rect width="5" height="100" rx="2" fill="#ffa116"/>
   <text x="28" y="42" fill="#f0f0f0" font-family="Segoe UI, Arial, sans-serif" font-size="29" font-weight="700">eComGear</text>
-  <text x="29" y="71" fill="#ffa116" font-family="Consolas, monospace" font-size="14">GENERATION WORKFLOW</text>
+  <text x="29" y="71" fill="#ffa116" font-family="Consolas, monospace" font-size="14">AI WEBSITE &amp; APP BUILDER</text>
   <path d="M320 23V77" stroke="#404040"/>
-  <text x="350" y="41" fill="#dcdcdc" font-family="Segoe UI, Arial, sans-serif" font-size="20">Describe → generate → preview</text>
-  <text x="350" y="72" fill="#a8a8a8" font-family="Segoe UI, Arial, sans-serif" font-size="19">Refine → publish</text>
+  <text x="350" y="41" fill="#dcdcdc" font-family="Segoe UI, Arial, sans-serif" font-size="20">Builds websites and apps from natural-language descriptions.</text>
+  <text x="350" y="72" fill="#a8a8a8" font-family="Segoe UI, Arial, sans-serif" font-size="19">Includes live previews, conversational editing, and publishing.</text>
 </g>
 <g transform="translate(46 574)">
   <rect width="1108" height="100" rx="16" fill="#202020" stroke="#404040"/>
   <rect width="5" height="100" rx="2" fill="#5cb85c"/>
   <text x="28" y="42" fill="#f0f0f0" font-family="Segoe UI, Arial, sans-serif" font-size="29" font-weight="700">IDPicker</text>
-  <text x="29" y="71" fill="#5cb85c" font-family="Consolas, monospace" font-size="14">GUIDANCE WORKFLOW</text>
+  <text x="29" y="71" fill="#5cb85c" font-family="Consolas, monospace" font-size="14">EDUCATION &amp; CAREER GUIDANCE</text>
   <path d="M320 23V77" stroke="#404040"/>
-  <text x="350" y="41" fill="#dcdcdc" font-family="Segoe UI, Arial, sans-serif" font-size="20">Assess → recommend → mentor</text>
-  <text x="350" y="72" fill="#a8a8a8" font-family="Segoe UI, Arial, sans-serif" font-size="19">Connect students, advisors, and parents</text>
+  <text x="350" y="41" fill="#dcdcdc" font-family="Segoe UI, Arial, sans-serif" font-size="20">Matches students with study and career options using assessments.</text>
+  <text x="350" y="72" fill="#a8a8a8" font-family="Segoe UI, Arial, sans-serif" font-size="19">Connects AI mentorship with guidance from advisors and parents.</text>
 </g>
 </svg>

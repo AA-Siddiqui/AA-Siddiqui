@@ -24,7 +24,7 @@ I build agents and automation workflows that research, retrieve context, draft r
 
 ### Agents and automation workflows
 
-![Featured workflows: OneMail, Outreach Agent, Mirofish, eComGear, and IDPicker](./assets/products.svg)
+![Featured products: OneMail, Envoy, Mirofish, eComGear, and IDPicker](./assets/products.svg)
 
 #### OneMail
 
