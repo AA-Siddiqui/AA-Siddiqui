@@ -81,8 +81,6 @@ An education and career platform connecting students, advisors, and parents. Ass
 
 ![GitHub contribution calendar — refreshed daily](./assets/contributions.svg)
 
-![Primary languages across owned repositories — refreshed daily](./assets/languages.svg)
-
 <div align="center">
 
 **Problem solving on LeetCode**
@@ -92,4 +90,4 @@ An education and career platform connecting students, advisors, and parents. Ass
 </div>
 
 
-<div align="center"><sub>The contribution and language charts refresh daily through GitHub Actions; each chart shows its update date and data scope. The LeetCode card updates through a third-party image service.</sub></div>
+<div align="center"><sub>The contribution chart refreshes daily through GitHub Actions and shows its update date. The LeetCode card updates through a third-party image service.</sub></div>

@@ -18,51 +18,34 @@ CALENDAR = {
 }
 
 
-def repo(language):
-    return {"primaryLanguage": {"name": language, "color": "#ffa116"} if language else None}
-
-
-def page(nodes, has_next=False, cursor=None):
-    return {"repositories": {"nodes": nodes, "pageInfo": {"hasNextPage": has_next, "endCursor": cursor}}}
-
 
 class ChartTests(unittest.TestCase):
-    def test_paginates_repositories_and_uses_public_scope(self):
-        responses = [
-            {"contributionsCollection": {"contributionCalendar": CALENDAR}},
-            page([repo("Python"), repo(None)], True, "page-2"),
-            page([repo("Rust")]),
-        ]
-        with patch.object(charts, "graphql", side_effect=responses) as api:
-            _, repos = charts.collect_stats("owner", "token", False, NOW)
-        self.assertEqual(len(repos), 3)
-        self.assertEqual(api.call_args_list[1].args[1]["privacy"], "PUBLIC")
-        self.assertEqual(api.call_args_list[2].args[1]["after"], "page-2")
+    def test_fetches_only_the_contribution_calendar(self):
+        with patch.object(charts, "graphql", return_value={
+            "contributionsCollection": {"contributionCalendar": CALENDAR},
+        }) as api:
+            result = charts.collect_stats("owner", "token", NOW)
+        self.assertEqual(result, CALENDAR)
+        api.assert_called_once()
+        self.assertNotIn("repositories", api.call_args.args[0])
 
-    def test_private_mode_does_not_filter_out_private_repositories(self):
-        with patch.object(charts, "graphql", side_effect=[
-            {"contributionsCollection": {"contributionCalendar": CALENDAR}}, page([]),
-        ]) as api:
-            charts.collect_stats("owner", "token", True, NOW)
-        self.assertIsNone(api.call_args_list[1].args[1]["privacy"])
+    def test_writes_only_the_contribution_chart(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            with patch.object(charts, "collect_stats", return_value=CALENDAR):
+                charts.update_charts("owner", "token", root, NOW)
+            self.assertEqual([path.name for path in root.iterdir()], ["contributions.svg"])
+            ET.parse(root / "contributions.svg")
 
     def test_failed_fetch_leaves_existing_charts_intact(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            for name in ["contributions.svg", "languages.svg"]:
+            for name in ["contributions.svg"]:
                 (root / name).write_text("original", encoding="utf-8")
             with patch.object(charts, "collect_stats", side_effect=RuntimeError("API unavailable")):
                 with self.assertRaises(RuntimeError):
-                    charts.update_charts("owner", "token", False, root, NOW)
+                    charts.update_charts("owner", "token", root, NOW)
             self.assertTrue(all(path.read_text() == "original" for path in root.iterdir()))
-
-    def test_language_counts_escape_labels_and_handle_no_language(self):
-        svg = charts.render_languages([repo("C++"), repo("C++"), repo("A&B<lang>"), repo(None)], "2026-11-30", False)
-        root = ET.fromstring(svg)
-        self.assertIn("4 public owned", root.attrib["aria-label"])
-        self.assertIn("C++ 2", root.attrib["aria-label"])
-        self.assertIn("A&amp;B&lt;lang&gt;", svg)
-        self.assertIn("No repositories", charts.render_languages([], "2026-11-30", False))
 
     def test_contribution_cells_keep_dates_counts_and_weekday_positions(self):
         svg = charts.render_contributions(CALENDAR, "2026-11-30")
@@ -73,20 +56,12 @@ class ChartTests(unittest.TestCase):
         self.assertEqual(cells[1].find("svg:title", ns).text, "2026-11-30: 3 contributions")
         self.assertEqual(cells[1].attrib["fill"], "#ffa116")
 
-    def test_does_not_loop_on_repeated_pagination_cursor(self):
-        with patch.object(charts, "graphql", side_effect=[
-            {"contributionsCollection": {"contributionCalendar": CALENDAR}},
-            page([], True, "same"), page([], True, "same"),
-        ]):
-            with self.assertRaisesRegex(RuntimeError, "pagination"):
-                charts.collect_stats("owner", "token", False, NOW)
-
     def test_leap_year_window_stays_within_one_year(self):
         now = datetime(2028, 2, 29, 2, 17, tzinfo=timezone.utc)
-        with patch.object(charts, "graphql", side_effect=[
-            {"contributionsCollection": {"contributionCalendar": CALENDAR}}, page([]),
-        ]) as api:
-            charts.collect_stats("owner", "token", False, now)
+        with patch.object(charts, "graphql", return_value={
+            "contributionsCollection": {"contributionCalendar": CALENDAR},
+        }) as api:
+            charts.collect_stats("owner", "token", now)
         start = datetime.fromisoformat(api.call_args_list[0].args[1]["from"])
         self.assertLess((now - start).days, 366)
 

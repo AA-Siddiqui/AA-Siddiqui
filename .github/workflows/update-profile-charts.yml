@@ -1,4 +1,4 @@
-name: Update profile charts
+name: Update contribution chart
 
 on:
   schedule:
@@ -34,24 +34,23 @@ jobs:
       - name: Test chart generation
         run: python3 -m unittest discover -s tests -v
 
-      - name: Refresh SVG charts
+      - name: Refresh contribution SVG
         env:
           PROFILE_OWNER: ${{ github.repository_owner }}
           GH_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN || github.token }}
-          INCLUDE_PRIVATE: ${{ secrets.PROFILE_STATS_TOKEN != '' }}
         run: python3 scripts/update_charts.py
 
-      - name: Commit refreshed charts
+      - name: Commit refreshed chart
         shell: bash
         run: |
           set -euo pipefail
-          git add -- assets/contributions.svg assets/languages.svg
+          git add -- assets/contributions.svg
           if git diff --cached --quiet; then
-            echo "Charts are already current."
+            echo "Contribution chart is already current."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore: refresh profile charts"
+          git commit -m "chore: refresh contribution chart"
           git pull --rebase origin main
           git push origin HEAD:main

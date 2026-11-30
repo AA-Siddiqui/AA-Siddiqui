@@ -1,12 +1,10 @@
-"""Refresh profile SVGs from GitHub GraphQL using only the Python standard library."""
+"""Refresh the contribution chart using GitHub GraphQL and the Python standard library."""
 
-from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from html import escape
 import json
 import os
 from pathlib import Path
-import re
 import time
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
@@ -21,17 +19,6 @@ query Calendar($login: String!, $from: DateTime!, $to: DateTime!) {
         totalContributions
         weeks { contributionDays { date contributionCount contributionLevel } }
       }
-    }
-  }
-}
-"""
-
-REPOSITORIES_QUERY = """
-query Languages($login: String!, $after: String, $privacy: RepositoryPrivacy) {
-  user(login: $login) {
-    repositories(first: 100, after: $after, ownerAffiliations: [OWNER], privacy: $privacy) {
-      nodes { primaryLanguage { name color } }
-      pageInfo { hasNextPage endCursor }
     }
   }
 }
@@ -77,7 +64,7 @@ def graphql(query, variables, token):
     return user
 
 
-def collect_stats(owner, token, include_private, now):
+def collect_stats(owner, token, now):
     # A 365-day window stays within GraphQL's one-year limit, including leap years.
     first_date = now.date() - timedelta(days=364)
     calendar = graphql(
@@ -86,24 +73,7 @@ def collect_stats(owner, token, include_private, now):
          "to": now.isoformat().replace("+00:00", "Z")},
         token,
     )["contributionsCollection"]["contributionCalendar"]
-    repositories = []
-    cursor = None
-    seen_cursors = set()
-    while True:
-        connection = graphql(
-            REPOSITORIES_QUERY,
-            {"login": owner, "after": cursor,
-             "privacy": None if include_private else "PUBLIC"},
-            token,
-        )["repositories"]
-        repositories.extend(connection["nodes"])
-        if not connection["pageInfo"]["hasNextPage"]:
-            break
-        cursor = connection["pageInfo"]["endCursor"]
-        if not cursor or cursor in seen_cursors:
-            raise RuntimeError("GitHub repository pagination did not advance")
-        seen_cursors.add(cursor)
-    return calendar, repositories
+    return calendar
 
 
 def text(x, y, value, size=16, color="#dcdcdc", weight="400", mono=False):
@@ -164,47 +134,14 @@ def render_contributions(calendar, updated):
     return panel(337, f"GitHub contribution calendar; {total} contributions; updated {updated}", elements)
 
 
-def render_languages(repositories, updated, include_private):
-    counts = Counter()
-    colors = {}
-    for repository in repositories:
-        language = repository["primaryLanguage"]
-        if language:
-            counts[language["name"]] += 1
-            color = language.get("color") or ""
-            colors[language["name"]] = color if re.fullmatch(r"#[0-9a-fA-F]{6}", color) else "#ffa116"
-    ranked = sorted(counts.items(), key=lambda item: (-item[1], item[0]))[:6]
-    scope = "TOKEN-ACCESSIBLE" if include_private else "PUBLIC"
-    total = len(repositories)
-    elements = [
-        text(50, 57, "Language footprint", 32, "#f0f0f0", "750"),
-        text(50, 87, f"PRIMARY LANGUAGE / {total} {scope} OWNED REPOSITORIES", 14, "#a8a8a8", mono=True),
-    ]
-    maximum = ranked[0][1] if ranked else 1
-    for index, (language, count) in enumerate(ranked):
-        y = 137 + index * 48
-        elements.extend([
-            text(50, y, language, 20),
-            f'<rect x="255" y="{y - 19}" width="720" height="26" rx="8" fill="#404040"/>',
-            f'<rect x="255" y="{y - 19}" width="{720 * count / maximum:.2f}" height="26" rx="8" fill="{colors[language]}"/>',
-            text(1012, y, count, 20, "#f0f0f0", "700", mono=True),
-        ])
-    if not ranked:
-        elements.append(text(50, 150, "No repositories with a detected primary language yet.", 20))
-    elements.append(text(50, 416, f"Top six by repository count; forks included. Updated {updated} UTC.", 14, "#a8a8a8"))
-    summary = ", ".join(f"{name} {count}" for name, count in ranked)
-    return panel(450, f"Primary languages across {total} {scope.lower()} owned repositories: {summary}", elements)
-
-
-def update_charts(owner, token, include_private, output_dir, now=None):
+def update_charts(owner, token, output_dir, now=None):
     now = now or datetime.now(timezone.utc)
-    calendar, repositories = collect_stats(owner, token, include_private, now)
+    calendar = collect_stats(owner, token, now)
     updated = now.date().isoformat()
     files = {
         "contributions.svg": render_contributions(calendar, updated),
-        "languages.svg": render_languages(repositories, updated, include_private),
     }
-    # Validate both results before replacing either checked-in chart.
+    # Validate the SVG before replacing the checked-in chart.
     for content in files.values():
         ET.fromstring(content)
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -212,7 +149,7 @@ def update_charts(owner, token, include_private, output_dir, now=None):
         temporary = output_dir / (name + ".tmp")
         temporary.write_text(content, encoding="utf-8", newline="\n")
         temporary.replace(output_dir / name)
-    print(f"Updated both charts for {owner} ({len(repositories)} owned repositories).")
+    print(f"Updated the contribution chart for {owner}.")
 
 
 if __name__ == "__main__":
@@ -221,6 +158,6 @@ if __name__ == "__main__":
     if not owner or not token:
         raise SystemExit("PROFILE_OWNER (or GITHUB_REPOSITORY_OWNER) and GH_TOKEN are required")
     update_charts(
-        owner, token, os.environ.get("INCLUDE_PRIVATE", "false").lower() == "true",
+        owner, token,
         Path(__file__).resolve().parents[1] / "assets",
     )
