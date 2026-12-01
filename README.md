@@ -70,6 +70,7 @@ An education and career platform connecting students, advisors, and parents. Ass
 
 | Project | Purpose and technology |
 | :-- | :-- |
+| [**Theoreka**](https://theoreka.com/) | Research management and citation tools built with Flask and Next.js. |
 | [**BuildWeaver**](https://github.com/AA-Siddiqui/BuildWeaver) | Visual app builder with a React editor, NestJS API, shared code-generation packages, PostgreSQL, and Redis. |
 | **OneNET** | Cross-platform connection management using Flutter/Dart and sing-box. |
 | [**University Management System**](https://github.com/AA-Siddiqui/Mobile-Application-Development-Project-S25) | Academic workflows across Flutter, Next.js, NestJS, and MySQL. |
